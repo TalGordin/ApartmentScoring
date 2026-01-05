@@ -5,24 +5,25 @@ namespace ApartmentScoring.Data
 {
     public class ApartmentService
     {
-        private readonly ApartmentContext _context;
+        private readonly ApartmentContext context;
 
         public ApartmentService(ApartmentContext context)
         {
-            _context = context;
+            this.context = context;
         }
 
-        public async void AddOrUpdateApartment(Apartment newApartment)
+        public async Task AddOrUpdateApartment(Apartment newApartment)
         {
-            var existing = await _context.Apartments.FirstOrDefaultAsync(a => a.AptId == newApartment.AptId);
+            newApartment.AptId = generateAptId(newApartment);
+            var existing = await context.Apartments.FirstOrDefaultAsync(a => a.AptId == newApartment.AptId);
 
             if (existing == null)
-                _context.Apartments.Add(newApartment);
-            else 
+                context.Apartments.Add(newApartment);
+            else
                 if (newApartment.PostedAt > existing.PostedAt)
                     updateApartment(existing, newApartment);
 
-            await _context.SaveChangesAsync();
+            await context.SaveChangesAsync();
         }
 
         private void updateApartment(Apartment existingApartment, Apartment newApartment)
@@ -46,6 +47,18 @@ namespace ApartmentScoring.Data
             existingApartment.PetsAllowed = newApartment.PetsAllowed;
             existingApartment.PhoneNumber = newApartment.PhoneNumber;
             existingApartment.PostedAt = newApartment.PostedAt;
+        }
+
+        private static string generateAptId(Apartment apt)
+        {
+            // Normalize strings: trim, lowercase
+            var neighborhood = apt.Neighborhood != null ? apt.Neighborhood.Trim().ToLower() : "NA";
+            var address = apt.Address != null ? apt.Address.Trim().ToLower() : "NA";
+            var floor = apt.Floor.HasValue ? apt.Floor.Value.ToString() : "NA";
+            var rooms = apt.Rooms.ToString();
+            var size = apt.Size.HasValue ? apt.Size.Value.ToString() : "NA";
+
+            return $"{neighborhood}_{address}_{floor}_{rooms}_{size}";
         }
     }
 
