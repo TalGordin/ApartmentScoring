@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace ApartmentScoring.Migrations
 {
-    [DbContext(typeof(ApartmentContext))]
+    [DbContext(typeof(DatabaseContext))]
     [Migration("20260104142516_InitialCreate")]
     partial class InitialCreate
     {

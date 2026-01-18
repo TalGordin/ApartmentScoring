@@ -16,13 +16,14 @@ namespace ApartmentScoring.Models
         public string AptId { get; set; } = null!;
         public string Link { get; set; } = null!;
         public DateTime PostedAt { get; set; }
+        public string City { get; set; } = null!;
         public string Neighborhood { get; set; } = null!;
         public string? Address { get; set; }
-        public decimal Rooms { get; set; }
-        public decimal? Size { get; set; }
-        public decimal? RentPrice { get; set; }
-        public decimal? HOA { get; set; }
-        public decimal? PropertyTax { get; set; }
+        public double Rooms { get; set; }
+        public double? Size { get; set; }
+        public double? RentPrice { get; set; }
+        public double? HOA { get; set; }
+        public double? PropertyTax { get; set; }
         public int? Floor { get; set; }
         public bool? Elevator { get; set; }
         public bool? Furnished { get; set; }

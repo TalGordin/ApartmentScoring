@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace ApartmentScoring.Migrations
 {
-    [DbContext(typeof(ApartmentContext))]
+    [DbContext(typeof(DatabaseContext))]
     partial class ApartmentContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
